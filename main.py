@@ -14,6 +14,7 @@ def main() -> int:
     repo = Path(__file__).resolve().parent
     text = (repo / "entry.txt").read_text(encoding="utf-8")
     line = text.strip()
+    # One breath, one line: the sealed scorer rejects anything else.
     if not line or "\n" in line or len(line) > 200:
         print("entry.txt must hold one line of 1-200 characters", file=sys.stderr)
         return 1
